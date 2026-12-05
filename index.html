@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Animé Français</title>
+    <title>Quiz Animé - Ultime</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -14,20 +14,29 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
+            padding: 20px;
         }
         .quiz-container {
             background: #2d2d44;
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             width: 100%;
-            max-width: 500px;
+            max-width: 600px;
             box-sizing: border-box;
         }
         h1 {
             text-align: center;
             color: #ffcc00;
+            margin-bottom: 10px;
+        }
+        #level-title {
+            text-align: center;
+            color: #ff6b6b;
+            font-size: 14px;
             margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
         .btn {
             display: block;
@@ -35,7 +44,7 @@
             background: #4e4e6a;
             color: white;
             border: none;
-            padding: 12px;
+            padding: 12px 15px;
             margin: 10px 0;
             border-radius: 8px;
             cursor: pointer;
@@ -48,74 +57,168 @@
             color: #1e1e2f;
             font-weight: bold;
         }
-        #timer {
-            text-align: right;
+        .meta-info {
+            display: flex;
+            justify-content: space-between;
             font-size: 14px;
-            color: #ff6b6b;
+            color: #a0a0c0;
             margin-bottom: 15px;
+            border-bottom: 1px solid #4e4e6a;
+            padding-bottom: 10px;
+        }
+        #feedback {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            box-sizing: border-box;
         }
     </style>
 </head>
 <body>
 
-<div class="quiz-container">
-    <h1>Quiz Animé</h1>
-    <div id="timer">Temps : <span id="time">0</span>s</div>
-    <div id="question-container">
-        <p id="question-text">Chargement de la question...</p>
-        <div id="options-container"></div>
+<div class="quiz-container" id="app">
+    <h1>QUIZ ANIME</h1>
+    <div id="level-title">Bienvenue</div>
+    <div id="quiz-content">
+        <p>Entre ton pseudo pour commencer :</p>
+        <input type="text" id="username" placeholder="Ton pseudo...">
+        <button class="btn" style="text-align:center; background:#ffcc00; color:#1e1e2f; font-weight:bold;" onclick="startQuiz()">Commencer le Quiz</button>
     </div>
 </div>
 
 <script>
     const questions = [
-        {
-            question: "Quel est le véritable objectif de la quête principale ?",
-            options: ["A. Devenir roi", "B. Effacer l'existence du fils", "C. Devenir médecin", "D. Sauvegarder le monde"],
-            correct: 1
-        },
-        {
-            question: "Dans quel animé retrouve-t-on un carnet de la mort ?",
-            options: ["A. Naruto", "B. One Piece", "C. Death Note", "D. Bleach"],
-            correct: 2
-        }
+        // Niveau 1 (+10 pts)
+        { level: "Niveau 1", q: "Quel est le véritable objectif de Johan Liebert dans Monster ?", options: ["A. Devenir roi", "B. Effacer son existence", "C. Devenir médecin", "D. Détruire le monde"], correct: 1, points: 10 },
+        { level: "Niveau 1", q: "Qui a entraîné Luffy à maîtriser le Haki ?", options: ["A. Shanks", "B. Silvers Rayleigh", "C. Garp", "D. Zoro"], correct: 1, points: 10 },
+        { level: "Niveau 1", q: "Quel est le véritable nom de famille de Levi ?", options: ["A. Ackerman", "B. Yeager", "C. Fritz", "D. Reiss"], correct: 0, points: 10 },
+        { level: "Niveau 1", q: "Pourquoi Itachi a-t-il exterminé le clan Uchiha ?", options: ["A. Pour devenir Hokage", "B. Pour protéger Konoha et Sasuke", "C. Pour obtenir le Rinnegan", "D. Pour rejoindre l'Akatsuki"], correct: 1, points: 10 },
+        { level: "Niveau 1", q: "Quel pouvoir Sung Jin-Woo obtient-il en devenant Monarque ?", options: ["A. Monarque du feu", "B. Monarque des ombres", "C. Monarque de glace", "D. Monarque des dragons"], correct: 1, points: 10 },
+        { level: "Niveau 1", q: "Quel démon supérieur a été vaincu avec Daki ?", options: ["A. Akaza", "B. Gyutaro", "C. Doma", "D. Kokushibo"], correct: 1, points: 10 },
+        { level: "Niveau 1", q: "Quel était le véritable objectif d'Aizen ?", options: ["A. Devenir capitaine", "B. Dépasser les limites des Shinigamis", "C. Détruire les Hollows", "D. Devenir Roi des Quincy"], correct: 1, points: 10 },
+        { level: "Niveau 1", q: "Pourquoi Yami est-il considéré comme un étranger au royaume de Clover ?", options: ["A. Il vient du royaume de Spade", "B. Il vient du Pays du Soleil", "C. Il vient du royaume de Diamond", "D. Il vient du royaume de Heart"], correct: 1, points: 10 },
+        
+        // Niveau 2 (+20 pts)
+        { level: "Niveau 2", q: "Qui est à l'origine du pouvoir des 9 Titans ?", options: ["A. Eren Yeager", "B. Ymir Fritz", "C. Karl Fritz", "D. Grisha Yeager"], correct: 1, points: 20 },
+        { level: "Niveau 2", q: "Quel est le véritable nom de famille de Zeref ?", options: ["A. Heartfilia", "B. Dragneel", "C. Vermillion", "D. Strauss"], correct: 1, points: 20 },
+        { level: "Niveau 2", q: "Qui se cache réellement derrière l'identité de Tobi ?", options: ["A. Madara Uchiha", "B. Obito Uchiha", "C. Shisui Uchiha", "D. Itachi Uchiha"], correct: 1, points: 20 },
+        { level: "Niveau 2", q: "Pourquoi Gojo porte-t-il un bandeau sur les yeux ?", options: ["A. Pour cacher une blessure", "B. Pour réduire la surcharge sensorielle des Six Yeux", "C. Pour cacher son identité", "D. Pour augmenter sa force physique"], correct: 1, points: 20 },
+        { level: "Niveau 2", q: "Qui était Ashborn ?", options: ["A. Le Monarque des ombres", "B. Le Monarque des dragons", "C. Le Monarque de glace", "D. Le Monarque des bêtes"], correct: 0, points: 20 },
+        { level: "Niveau 2", q: "Qui est le père de Meliodas ?", options: ["A. Le Roi des Démons", "B. Le Roi des Géants", "C. Le Roi des Fées", "D. Le Dieu Suprême"], correct: 0, points: 20 },
+        { level: "Niveau 2", q: "Quelle erreur a principalement permis à Near de démasquer Light ?", options: ["A. Light a oublié son carnet", "B. Mikami a agi sans suivre le plan", "C. Ryuk a trahi Light", "D. L a découvert le vrai carnet"], correct: 1, points: 20 },
+
+        // Niveau 3 : Expert (+30 pts)
+        { level: "Niveau 3 : Expert", q: "Quelle est la condition mortelle de la chaîne de Kurapika ?", options: ["A. Il ne peut l'utiliser que contre la Brigade Fantôme", "B. Il doit sacrifier son Nen", "C. Il doit perdre un œil", "D. Il doit vaincre un Zoldyck"], correct: 0, points: 30 },
+        { level: "Niveau 3 : Expert", q: "Quel était le véritable objectif du père de Lelouch ?", options: ["A. Détruire Britannia", "B. Fusionner les consciences humaines", "C. Devenir immortel", "D. Créer une nouvelle armée"], correct: 1, points: 30 },
+        { level: "Niveau 3 : Expert", q: "Pourquoi Liebe déteste-t-il les démons ?", options: ["A. Ils ont rejeté et maltraité Liebe", "B. Ils ont volé son grimoire", "C. Ils ont tué Asta", "D. Ils ont détruit son royaume"], correct: 0, points: 30 },
+        { level: "Niveau 3 : Expert", q: "Que représente réellement la Volonté du D ?", options: ["A. Une famille royale", "B. Une volonté mystérieuse transmise à travers les générations", "C. Un pouvoir magique", "D. Le nom d'une ancienne arme"], correct: 1, points: 30 },
+        { level: "Niveau 3 : Expert", q: "Pourquoi Ayanokoji a-t-il été élevé dans la White Room ?", options: ["A. Pour devenir un athlète", "B. Pour devenir un combattant", "C. Pour devenir un individu exceptionnel grâce à un entraînement contrôlé", "D. Pour devenir le directeur de son école"], correct: 2, points: 30 }
     ];
 
-    let currentQuestionIndex = 0;
+    let currentIndex = 0;
     let score = 0;
-    let seconds = 0;
-    
-    setInterval(() => {
-        seconds++;
-        document.getElementById('time').innerText = seconds;
-    }, 1000);
+    let bonnesReponsesCount = 0;
+    let playerName = "";
+    let startTime = 0;
+    let timerInterval;
+    let secondsElapsed = 0;
 
-    function loadQuestion() {
-        if (currentQuestionIndex >= questions.length) {
-            document.querySelector('.quiz-container').innerHTML = `<h1>Quiz Terminé !</h1><p>Votre score : ${score} / ${questions.length}</p><p>Message de Josias : Bravo pour votre parcours d'Otaku !</p>`;
+    function startQuiz() {
+        const input = document.getElementById('username').value.trim();
+        if(!input) {
+            alert("Veuillez entrer un pseudo !");
             return;
         }
-        const q = questions[currentQuestionIndex];
-        document.getElementById('question-text').innerText = (currentQuestionIndex + 1) + ". " + q.question;
-        const optionsDiv = document.getElementById('options-container');
-        optionsDiv.innerHTML = "";
-        
-        q.options.forEach((opt, index) => {
-            const btn = document.createElement('button');
-            btn.className = 'btn';
-            btn.innerText = opt;
-            btn.onclick = () => {
-                if (index === q.correct) score++;
-                currentQuestionIndex++;
-                loadQuestion();
-            };
-            optionsDiv.appendChild(btn);
-        });
+        playerName = input;
+        startTime = Date.now();
+        timerInterval = setInterval(() => {
+            secondsElapsed++;
+        }, 1000);
+        loadQuestion();
     }
 
-    loadQuestion();
+    function loadQuestion() {
+        if (currentIndex >= questions.length) {
+            endQuiz();
+            return;
+        }
+
+        const q = questions[currentIndex];
+        document.getElementById('level-title').innerText = q.level + ` (Question ${currentIndex + 1}/${questions.length})`;
+        
+        let html = `
+            <div class="meta-info">
+                <span>Joueur : <strong>${playerName}</strong></span>
+                <span>Score : <strong>${score} pts</strong></span>
+            </div>
+            <p style="font-size: 17px; font-weight: bold; margin-bottom: 20px;">${q.q}</p>
+        `;
+
+        q.options.forEach((opt, idx) => {
+            html += `<button class="btn" onclick="checkAnswer(${idx})">${opt}</button>`;
+        });
+
+        html += `<div id="feedback"></div>`;
+        document.getElementById('quiz-content').innerHTML = html;
+    }
+
+    function checkAnswer(selectedIdx) {
+        const q = questions[currentIndex];
+        const feedbackDiv = document.getElementById('feedback');
+        
+        if (selectedIdx === q.correct) {
+            score += q.points;
+            bonnesReponsesCount++;
+            feedbackDiv.style.color = "#4cd137";
+            feedbackDiv.innerText = `Bonne réponse ! +${q.points} points`;
+        } else {
+            feedbackDiv.style.color = "#e84118";
+            feedbackDiv.innerText = `Mauvaise réponse ! La bonne réponse était la ${q.options[q.correct]}`;
+        }
+
+        // Désactiver les boutons après le choix
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(b => b.disabled = true);
+
+        setTimeout(() => {
+            currentIndex++;
+            loadQuestion();
+        }, 1200);
+    }
+
+    function endQuiz() {
+        clearInterval(timerInterval);
+        const minutes = Math.floor(secondsElapsed / 60);
+        const seconds = secondsElapsed % 60;
+
+        let otakuMsg = score >= 150 ? "FÉLICITATIONS ! TU ES UN VÉRITABLE OTAKU !" : "Continue à approfondir tes connaissances en anime !";
+        let josiasMsg = bonnesReponsesCount >= 15 ? "JOSIAS VOUS A FÉLICITÉ !" : "JOSIAS NE VOUS FÉLICITE PAS.";
+
+        let html = `
+            <h2 style="color: #ffcc00; text-align: center;">Quiz Terminé !</h2>
+            <p><strong>Joueur :</strong> ${playerName}</p>
+            <p><strong>Score final :</strong> ${score} points</p>
+            <p><strong>Bonnes réponses :</strong> ${bonnesReponsesCount} / ${questions.length}</p>
+            <p><strong>Temps total :</strong> ${minutes} min ${seconds} sec</p>
+            <hr style="border:0; border-top:1px solid #4e4e6a; margin: 15px 0;">
+            <p style="text-align: center; color: #4cd137; font-weight: bold;">${otakuMsg}</p>
+            <p style="text-align: center; color: #ff6b6b; font-weight: bold;">${josiasMsg}</p>
+            <button class="btn" style="text-align:center; background:#ffcc00; color:#1e1e2f; font-weight:bold; margin-top:20px;" onclick="location.reload()">Recommencer le Quiz</button>
+        `;
+        document.getElementById('level-title').innerText = "RÉSULTATS FINAUX";
+        document.getElementById('quiz-content').innerHTML = html;
+    }
 </script>
 
 </body>
 </html>
+
 
