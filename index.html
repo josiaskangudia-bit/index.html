@@ -1,2 +1,121 @@
-# Anim-.quiz
-Create a French anime quiz website with 21 questions, four choices per question, automatic scoring, a timer, player nickname, and a final message from Josias.
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Animé Français</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .quiz-container {
+            background: #2d2d44;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            width: 100%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+        h1 {
+            text-align: center;
+            color: #ffcc00;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            background: #4e4e6a;
+            color: white;
+            border: none;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            text-align: left;
+        }
+        .btn:hover {
+            background: #ffcc00;
+            color: #1e1e2f;
+            font-weight: bold;
+        }
+        #timer {
+            text-align: right;
+            font-size: 14px;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>Quiz Animé</h1>
+    <div id="timer">Temps : <span id="time">0</span>s</div>
+    <div id="question-container">
+        <p id="question-text">Chargement de la question...</p>
+        <div id="options-container"></div>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            question: "Quel est le véritable objectif de la quête principale ?",
+            options: ["A. Devenir roi", "B. Effacer l'existence du fils", "C. Devenir médecin", "D. Sauvegarder le monde"],
+            correct: 1
+        },
+        {
+            question: "Dans quel animé retrouve-t-on un carnet de la mort ?",
+            options: ["A. Naruto", "B. One Piece", "C. Death Note", "D. Bleach"],
+            correct: 2
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let seconds = 0;
+    
+    setInterval(() => {
+        seconds++;
+        document.getElementById('time').innerText = seconds;
+    }, 1000);
+
+    function loadQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+            document.querySelector('.quiz-container').innerHTML = `<h1>Quiz Terminé !</h1><p>Votre score : ${score} / ${questions.length}</p><p>Message de Josias : Bravo pour votre parcours d'Otaku !</p>`;
+            return;
+        }
+        const q = questions[currentQuestionIndex];
+        document.getElementById('question-text').innerText = (currentQuestionIndex + 1) + ". " + q.question;
+        const optionsDiv = document.getElementById('options-container');
+        optionsDiv.innerHTML = "";
+        
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.innerText = opt;
+            btn.onclick = () => {
+                if (index === q.correct) score++;
+                currentQuestionIndex++;
+                loadQuestion();
+            };
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
+
