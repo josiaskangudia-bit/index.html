@@ -1,0 +1,386 @@
+print("========================")
+print("      QUIZ ANIME")
+print("========================")
+
+nom = input("Entre ton pseudo : ")
+
+print("Bienvenue", nom)
+print("Es-tu prêt à devenir un OTAKU ?")
+score = 0
+bonnes_reponses = 0
+
+print("\n===== NIVEAU 1 =====")
+debut = time.time()
+print("Question 1 :")
+print("Quel est le véritable objectif de Johan Liebert dans Monster ?")
+
+print("A. Devenir roi")
+print("B. Effacer son existence")
+print("C. Devenir médecin")
+print("D. Détruire le monde")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +10 points")
+    score += 10
+else:
+    print("Mauvaise réponse !")
+
+print("Ton score :", score)
+print("\nQuestion 2 :")
+print("Qui a entraîné Luffy à maîtriser le Haki ?")
+
+print("A. Shanks")
+print("B. Silvers Rayleigh")
+print("C. Garp")
+print("D. Zoro")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +10 points")
+    score += 10
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 3 :")
+print("Quel est le véritable nom de famille de Levi ?")
+
+print("A. Ackerman")
+print("B. Yeager")
+print("C. Fritz")
+print("D. Reiss")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "A":
+    print("Bonne réponse ! +10 points")
+    score += 10
+else:
+    print("Mauvaise réponse ! La réponse était A.")
+
+print("Ton score :", score)
+print("\nQuestion 4 :")
+print("Pourquoi Itachi a-t-il exterminé le clan Uchiha ?")
+
+print("A. Pour devenir Hokage")
+print("B. Pour protéger Konoha et Sasuke")
+print("C. Pour obtenir le Rinnegan")
+print("D. Pour rejoindre l'Akatsuki")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +10 points")
+    score += 10
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 5 :")
+print("Quel pouvoir Sung Jin-Woo obtient-il en devenant Monarque ?")
+
+print("A. Monarque du feu")
+print("B. Monarque des ombres")
+print("C. Monarque de glace")
+print("D. Monarque des dragons")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +10 points")
+    score += 10
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 6 :")
+print("Quel démon supérieur a été vaincu avec Daki ?")
+
+print("A. Akaza")
+print("B. Gyutaro")
+print("C. Doma")
+print("D. Kokushibo")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +10 points")
+    score += 10
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 7 :")
+print("Quel était le véritable objectif d'Aizen ?")
+
+print("A. Devenir capitaine")
+print("B. Dépasser les limites des Shinigamis")
+print("C. Détruire les Hollows")
+print("D. Devenir Roi des Quincy")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +10 points")
+    score += 10
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 8 :")
+print("Pourquoi Yami est-il considéré comme un étranger au royaume de Clover ?")
+
+print("A. Il vient du royaume de Spade")
+print("B. Il vient du Pays du Soleil")
+print("C. Il vient du royaume de Diamond")
+print("D. Il vient du royaume de Heart")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +10 points")
+    score += 10
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\n===== NIVEAU 2 =====")
+
+print("\nQuestion 9 :")
+print("Qui est à l'origine du pouvoir des 9 Titans ?")
+
+print("A. Eren Yeager")
+print("B. Ymir Fritz")
+print("C. Karl Fritz")
+print("D. Grisha Yeager")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +20 points")
+    score += 20
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 10 :")
+print("Quel est le véritable nom de famille de Zeref ?")
+
+print("A. Heartfilia")
+print("B. Dragneel")
+print("C. Vermillion")
+print("D. Strauss")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +20 points")
+    score += 20
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 11 :")
+print("Qui se cache réellement derrière l'identité de Tobi ?")
+
+print("A. Madara Uchiha")
+print("B. Obito Uchiha")
+print("C. Shisui Uchiha")
+print("D. Itachi Uchiha")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +20 points")
+    score += 20
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 12 :")
+print("Pourquoi Gojo porte-t-il un bandeau sur les yeux ?")
+
+print("A. Pour cacher une blessure")
+print("B. Pour réduire la surcharge sensorielle des Six Yeux")
+print("C. Pour cacher son identité")
+print("D. Pour augmenter sa force physique")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +20 points")
+    score += 20
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 13 :")
+print("Qui était Ashborn ?")
+
+print("A. Le Monarque des ombres")
+print("B. Le Monarque des dragons")
+print("C. Le Monarque de glace")
+print("D. Le Monarque des bêtes")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "A":
+    print("Bonne réponse ! +20 points")
+    score += 20
+else:
+    print("Mauvaise réponse ! La réponse était A.")
+
+print("Ton score :", score)
+print("\nQuestion 14 :")
+print("Qui est le père de Meliodas ?")
+
+print("A. Le Roi des Démons")
+print("B. Le Roi des Géants")
+print("C. Le Roi des Fées")
+print("D. Le Dieu Suprême")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "A":
+    print("Bonne réponse ! +20 points")
+    score += 20
+else:
+    print("Mauvaise réponse ! La réponse était A.")
+
+print("Ton score :", score)
+print("\nQuestion 15 :")
+print("Quelle erreur a principalement permis à Near de démasquer Light ?")
+
+print("A. Light a oublié son carnet")
+print("B. Mikami a agi sans suivre le plan")
+print("C. Ryuk a trahi Light")
+print("D. L a découvert le vrai carnet")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +20 points")
+    score += 20
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\n===== NIVEAU 3 : EXPERT =====")
+
+print("\nQuestion 16 :")
+print("Quelle est la condition mortelle de la chaîne de Kurapika ?")
+
+print("A. Il ne peut l'utiliser que contre la Brigade Fantôme")
+print("B. Il doit sacrifier son Nen")
+print("C. Il doit perdre un œil")
+print("D. Il doit vaincre un Zoldyck")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "A":
+    print("Bonne réponse ! +30 points")
+    score += 30
+else:
+    print("Mauvaise réponse ! La réponse était A.")
+
+print("Ton score :", score)
+print("\nQuestion 17 :")
+print("Quel était le véritable objectif du père de Lelouch ?")
+
+print("A. Détruire Britannia")
+print("B. Fusionner les consciences humaines")
+print("C. Devenir immortel")
+print("D. Créer une nouvelle armée")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print('Bonne réponse ! +30')
+    print("\nQuestion 18 :")
+print("Pourquoi Liebe déteste-t-il les démons ?")
+
+print("A. Ils ont rejeté et maltraité Liebe")
+print("B. Ils ont volé son grimoire")
+print("C. Ils ont tué Asta")
+print("D. Ils ont détruit son royaume")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "A":
+    print("Bonne réponse ! +30 points")
+    score += 30
+else:
+    print("Mauvaise réponse ! La réponse était A.")
+
+print("Ton score :", score)
+print("\nQuestion 19 :")
+print("Que représente réellement la Volonté du D ?")
+
+print("A. Une famille royale")
+print("B. Une volonté mystérieuse transmise à travers les générations")
+print("C. Un pouvoir magique")
+print("D. Le nom d'une ancienne arme")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "B":
+    print("Bonne réponse ! +30 points")
+    score += 30
+else:
+    print("Mauvaise réponse ! La réponse était B.")
+
+print("Ton score :", score)
+print("\nQuestion 20 :")
+print("Pourquoi Ayanokoji a-t-il été élevé dans la White Room ?")
+
+print("A. Pour devenir un athlète")
+print("B. Pour devenir un combattant")
+print("C. Pour devenir un individu exceptionnel grâce à un entraînement contrôlé")
+print("D. Pour devenir le directeur de son école")
+
+reponse = input("Ta réponse : ").upper()
+
+if reponse == "C":
+    print("Bonne réponse ! +30 points")
+    score += 30
+else:
+    print("Mauvaise réponse ! La réponse était C.")
+
+print("Ton score :", score)
+print("\n===== QUESTION ULTIME =====")
+
+print("Deux personnages ont exactement la même puissance.")
+print("Le premier peut modifier les lois de la réalité.")
+print("Le deuxième peut annuler tous les pouvoirs surnaturels.")
+
+print("Qui gagnerait et pourquoi ?")
+
+reponse = input("Explique ton raisonnement : ")
+
+print("\nRéponse enregistrée !")
+print("Tu as terminé les 21 questions !")
+print("Ton score final :", score)
+
+if score >= 150:
+    print("FÉLICITATIONS ! TU ES UN VÉRITABLE OTAKU !")
+else:
+    print("Continue à approfondir tes connaissances en anime !")
+    fin = time.time()
+duree = int(fin - debut)
+
+minutes = duree // 60
+secondes = duree % 60
+
+print("\n===== TEMPS TOTAL =====")
+print("Temps utilisé :", minutes, "minutes et", secondes, "secondes")
+if bonnes_reponses >= 15:
+    print("\nFÉLICITATIONS !")
+    print("JOSIAS VOUS A FÉLICITÉ !")
+    print("VOUS ÊTES UN VÉRITABLE OTAKU !")
+else:
+    print("\nDOMMAGE !")
+    print("JOSIAS NE VOUS FÉLICITE PAS.")
+    print("VOUS N'AVEZ PAS ATTEINT LES 15 BONNES RÉPONSES.")
